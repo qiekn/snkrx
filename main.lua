@@ -8,13 +8,13 @@ require("player")
 require("enemies")
 require("media")
 
-function init()
-  shared_init()
-
+function bind_controls()
   input:bind("move_left", { "a", "left", "dpleft", "m1" })
   input:bind("move_right", { "d", "e", "s", "right", "dpright", "m2" })
   input:bind("enter", { "space", "return", "fleft", "fdown", "fright" })
+end
 
+function load_assets()
   local s = { tags = { sfx } }
   artificer1 = Sound("458586__inspectorj__ui-mechanical-notification-01-fx.ogg", s)
   explosion1 = Sound("Explosion Grenade_04.ogg", s)
@@ -232,6 +232,12 @@ function init()
   psycholeak = Image("psycholeak")
   divine_blessing = Image("divine_blessing")
   hardening = Image("hardening")
+end
+
+function init()
+  shared_init()
+  bind_controls()
+  load_assets()
 
   class_colors = {
     ["warrior"] = yellow[0],
