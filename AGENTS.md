@@ -46,3 +46,6 @@ PRs should include:
 
 ## Agent-Specific Instructions
 Per repository owner request: do not run `cmake --build build`; builds are run manually by the owner.
+When reporting file paths to the user, use paths relative to the project root.
+When the user says "记下来", automatically update this `AGENTS.md` file with the persistent preference or instruction.
+When making code or documentation changes, create an appropriate git commit after the work is complete.

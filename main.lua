@@ -234,6 +234,7 @@ function load_assets()
   hardening = Image("hardening")
 end
 
+-- Resources, Global configuration, Music, StateMachine initialization
 function init()
   shared_init()
   bind_controls()
@@ -3004,19 +3005,11 @@ function update(dt)
   --
 
   if input.k.pressed then
-    if sx > 1 and sy > 1 then
-      sx, sy = sx - 0.5, sy - 0.5
-      love.window.setMode(480 * sx, 270 * sy)
-      state.sx, state.sy = sx, sy
-      state.fullscreen = false
-    end
+    decrease_window_scale()
   end
 
   if input.l.pressed then
-    sx, sy = sx + 0.5, sy + 0.5
-    love.window.setMode(480 * sx, 270 * sy)
-    state.sx, state.sy = sx, sy
-    state.fullscreen = false
+    increase_window_scale()
   end
 
   --[[
@@ -3030,6 +3023,32 @@ function draw()
   shared_draw(function()
     main:draw()
   end)
+end
+
+function set_window_scale(new_sx, new_sy)
+  sx, sy = new_sx, new_sy
+  love.window.setMode(gw * sx, gh * sy)
+  state.sx, state.sy = sx, sy
+  state.fullscreen = false
+end
+
+function decrease_window_scale()
+  if sx > 1 and sy > 1 then
+    set_window_scale(sx - 0.5, sy - 0.5)
+  end
+end
+
+function increase_window_scale()
+  set_window_scale(sx + 0.5, sy + 0.5)
+end
+
+function fit_window_to_display()
+  local _, _, flags = love.window.getMode()
+  local window_width, window_height = love.window.getDesktopDimensions(flags.display)
+  sx, sy = window_width / gw, window_height / gh
+  state.sx, state.sy = sx, sy
+  ww, wh = window_width, window_height
+  love.window.setMode(window_width, window_height)
 end
 
 function open_options(self)
@@ -3438,12 +3457,10 @@ function open_options(self)
       fg_color = "bg10",
       bg_color = "bg",
       action = function()
-        if sx > 1 and sy > 1 then
+        local old_sx, old_sy = sx, sy
+        decrease_window_scale()
+        if sx ~= old_sx or sy ~= old_sy then
           ui_switch1:play({ pitch = random:float(0.95, 1.05), volume = 0.5 })
-          sx, sy = sx - 0.5, sy - 0.5
-          love.window.setMode(480 * sx, 270 * sy)
-          state.sx, state.sy = sx, sy
-          state.fullscreen = false
         end
       end,
     })
@@ -3458,10 +3475,7 @@ function open_options(self)
       bg_color = "bg",
       action = function()
         ui_switch1:play({ pitch = random:float(0.95, 1.05), volume = 0.5 })
-        sx, sy = sx + 0.5, sy + 0.5
-        love.window.setMode(480 * sx, 270 * sy)
-        state.sx, state.sy = sx, sy
-        state.fullscreen = false
+        increase_window_scale()
       end,
     })
 
@@ -3475,12 +3489,7 @@ function open_options(self)
       bg_color = "bg",
       action = function()
         ui_switch1:play({ pitch = random:float(0.95, 1.05), volume = 0.5 })
-        local _, _, flags = love.window.getMode()
-        local window_width, window_height = love.window.getDesktopDimensions(flags.display)
-        sx, sy = window_width / 480, window_height / 270
-        state.sx, state.sy = sx, sy
-        ww, wh = window_width, window_height
-        love.window.setMode(window_width, window_height)
+        fit_window_to_display()
       end,
     })
 
@@ -3493,14 +3502,8 @@ function open_options(self)
       fg_color = "bg10",
       bg_color = "bg",
       action = function()
-        local _, _, flags = love.window.getMode()
-        local window_width, window_height = love.window.getDesktopDimensions(flags.display)
-        sx, sy = window_width / 480, window_height / 270
-        ww, wh = window_width, window_height
-        state.sx, state.sy = sx, sy
+        fit_window_to_display()
         state.fullscreen = false
-        ww, wh = window_width, window_height
-        love.window.setMode(window_width, window_height)
       end,
     })
 
