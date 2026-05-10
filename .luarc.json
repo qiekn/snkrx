@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime.version": "LuaJIT",
+  "runtime.special": {
+    "love.filesystem.load": "loadfile"
+  },
+  "workspace.library": [
+    "${3rd}/love2d/library"
+  ],
+  "workspace.checkThirdParty": false,
+  "diagnostics.disable": [
+    "lowercase-global"
+  ],
+  "diagnostics.globals": [
+    "love",
+    "web",
+    "white",
+    "black",
+    "bg",
+    "fg",
+    "fg_alt",
+    "yellow",
+    "orange",
+    "blue",
+    "green",
+    "red",
+    "purple",
+    "blue2",
+    "yellow2",
+    "modal_transparent",
+    "modal_transparent_2",
+    "bg_off",
+    "bg_gradient",
+    "render_scale",
+    "player",
+    "mods"
+  ]
+}

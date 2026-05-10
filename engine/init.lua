@@ -60,6 +60,7 @@ function engine_run(config)
     if config.anisotropy ~= 'max' then anisotropy = config.anisotropy end
 
     gw, gh = config.game_width or 480, config.game_height or 270
+    render_scale = config.render_scale or 1
     sx, sy = window_width/(config.game_width or 480), window_height/(config.game_height or 270)
     ww, wh = window_width, window_height
 
@@ -74,6 +75,7 @@ function engine_run(config)
 
   else
     gw, gh = config.game_width or 480, config.game_height or 270 
+    render_scale = config.render_scale or 1
     sx, sy = 2, 2
     ww, wh = 960, 540
   end

@@ -2136,5 +2136,6 @@ function love.run()
     game_name = 'SNKRX',
     window_width = 'max',
     window_height = 'max',
+    render_scale = 4,
   })
 end

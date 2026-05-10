@@ -41,11 +41,11 @@ function shared_init()
 
   fat_font = Font('FatPixelFont', 8)
   pixul_font = Font('PixulBrush', 8)
-  background_canvas = Canvas(gw, gh)
-  main_canvas = Canvas(gw, gh, {stencil = true})
-  shadow_canvas = Canvas(gw, gh)
+  background_canvas = Canvas(gw*render_scale, gh*render_scale)
+  main_canvas = Canvas(gw*render_scale, gh*render_scale, {stencil = true})
+  shadow_canvas = Canvas(gw*render_scale, gh*render_scale)
   shadow_shader = Shader(nil, 'shadow.frag')
-  star_canvas = Canvas(gw, gh, {stencil = true})
+  star_canvas = Canvas(gw*render_scale, gh*render_scale, {stencil = true})
   star_group = Group()
   star_positions = {}
   for i = -30, gh + 30, 15 do table.insert(star_positions, {x = -40, y = i}) end
@@ -55,10 +55,15 @@ end
 
 function shared_draw(draw_action)
   star_canvas:draw_to(function()
+    love.graphics.push()
+    love.graphics.scale(render_scale, render_scale)
     star_group:draw()
+    love.graphics.pop()
   end)
 
   background_canvas:draw_to(function()
+    love.graphics.push()
+    love.graphics.scale(render_scale, render_scale)
     camera:attach()
     for i = 1, 32 do
       for j = 1, 18 do
@@ -75,11 +80,15 @@ function shared_draw(draw_action)
     end
     bg_gradient:draw(gw/2, gh/2, 480, 270)
     camera:detach()
+    love.graphics.pop()
   end)
 
   main_canvas:draw_to(function()
+    love.graphics.push()
+    love.graphics.scale(render_scale, render_scale)
     draw_action()
     if flashing then graphics.rectangle(gw/2, gh/2, gw, gh, nil, nil, flash_color) end
+    love.graphics.pop()
   end)
 
   shadow_canvas:draw_to(function()
@@ -90,9 +99,9 @@ function shared_draw(draw_action)
   end)
 
   local x, y = 0, 0
-  background_canvas:draw(x, y, 0, sx, sy)
-  shadow_canvas:draw(x + 1.5*sx, y + 1.5*sy, 0, sx, sy)
-  main_canvas:draw(x, y, 0, sx, sy)
+  background_canvas:draw(x, y, 0, sx/render_scale, sy/render_scale)
+  shadow_canvas:draw(x + 1.5*sx, y + 1.5*sy, 0, sx/render_scale, sy/render_scale)
+  main_canvas:draw(x, y, 0, sx/render_scale, sy/render_scale)
 end
 
 
