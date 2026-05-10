@@ -1,7 +1,3 @@
-
-
-
-
 # SNKRX
 
 [SNKRX](https://store.steampowered.com/app/915310/SNKRX/) is an arcade shooter roguelite where you control a snake of heroes that automatically attack nearby enemies.
@@ -13,7 +9,7 @@ https://user-images.githubusercontent.com/409773/119258159-ea982b00-bb9e-11eb-80
 
 ### Running
 
-Download this repository, `cd` into it and then run `engine/love/love.exe --console .`. You need to have Steam up to run it successfully.
+Download this repository, `cd` into it and then run `engine/love/love.exe .`.
 
 ### LICENSE
 
